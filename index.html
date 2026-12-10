@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mission Control launch planning and mission log.">
+  <title>Mission Control | Submit a Mission</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span> MISSION CONTROL</a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a aria-current="page" href="index.html">Submit a Mission</a></li>
+          <li><a href="table.html">Mission Log</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page-content" tabindex="-1">
+    <section class="hero">
+      <p class="eyebrow">SPACE OPERATIONS // FLIGHT DESK</p>
+      <h1>Plan the next <span class="accent">mission.</span></h1>
+      <p class="hero-copy">Enter a mission proposal below. Your saved plans appear in the Mission Log on this device.</p>
+    </section>
+
+    <section class="panel form-panel" aria-labelledby="form-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">MISSION INTAKE</p><h2 id="form-title">Mission details</h2></div>
+        <span class="status-dot">SYSTEM ONLINE</span>
+      </div>
+      <form id="mission-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="mission-name">Mission name <span aria-hidden="true">*</span></label>
+            <input id="mission-name" name="missionName" type="text" maxlength="70" required autocomplete="off" aria-describedby="mission-name-error">
+            <small class="field-error" id="mission-name-error"></small>
+          </div>
+          <div class="field">
+            <label for="destination">Destination <span aria-hidden="true">*</span></label>
+            <select id="destination" name="destination" required aria-describedby="destination-error">
+              <option value="">Choose a destination</option>
+              <option>Moon</option><option>Mars</option><option>Space Station</option><option>Europa</option><option>Titan</option><option>Jupiter</option><option>Other</option>
+            </select>
+            <small class="field-error" id="destination-error"></small>
+          </div>
+          <div class="field full-width" id="custom-destination-field" hidden>
+            <label for="custom-destination">Other destination <span aria-hidden="true">*</span></label>
+            <input id="custom-destination" name="customDestination" type="text" maxlength="60" aria-describedby="custom-destination-error">
+            <small class="field-error" id="custom-destination-error"></small>
+          </div>
+          <div class="field">
+            <label for="launch-start">Launch window opens <span aria-hidden="true">*</span></label>
+            <input id="launch-start" name="launchStart" type="date" required aria-describedby="launch-start-error">
+            <small class="field-error" id="launch-start-error"></small>
+          </div>
+          <div class="field">
+            <label for="launch-end">Launch window closes <span aria-hidden="true">*</span></label>
+            <input id="launch-end" name="launchEnd" type="date" required aria-describedby="launch-end-error">
+            <small class="field-error" id="launch-end-error"></small>
+          </div>
+          <div class="field full-width">
+            <label for="description">Mission description <span aria-hidden="true">*</span></label>
+            <textarea id="description" name="description" rows="4" maxlength="500" required aria-describedby="description-error" placeholder="Summarize the mission objectives and planned activities."></textarea>
+            <small class="field-error" id="description-error"></small>
+          </div>
+        </div>
+        <div class="form-actions">
+          <p class="required-note"><span aria-hidden="true">*</span> Required field</p>
+          <button class="button button-primary" type="submit">Save mission <span aria-hidden="true">→</span></button>
+        </div>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="bottom-callout">
+      <div><p class="eyebrow">READY FOR REVIEW?</p><h2>Check the mission log.</h2><p>Search, sort, filter, highlight, or remove saved mission entries.</p></div>
+      <a class="button button-secondary" href="table.html">Open mission log →</a>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>MISSION CONTROL <span>•</span> EXPLORATION STARTS WITH A PLAN</p></div></footer>
+</body>
+</html>
